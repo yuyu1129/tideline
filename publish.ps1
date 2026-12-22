@@ -47,8 +47,13 @@ try {
   $msg = if ($Msg) { $Msg } else { "release: $v" }
   git add -A
   git commit -m $msg | Select-Object -Last 2
+
+  # 打 tag 并推送（BRAT 依赖 release；tag 存在后才能网页一键发 Release）
+  git tag -d $v 2>$null | Out-Null
+  git tag -a $v -m "Tideline $v"
   git push origin main
-  Write-Output "— 4/4 已推送 $v"
+  git push origin $v
+  Write-Output "— 4/4 已推送 $v（含 tag）"
 
   # 同步一份到两个本地库（桌面端当场生效）
   foreach ($t in @('D:\OneDrive\考公人\.obsidian\plugins\tideline', 'C:\Users\张海川\OneDrive\obsidian\测试\.obsidian\plugins\tideline')) {

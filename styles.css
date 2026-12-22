@@ -4702,8 +4702,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   display: grid;
 }
 
-/* 最终侧栏形态：悬浮图标栏，不保留宽栏文字模式。 */
-.compass-root .rail {
+/* 最终侧栏形态：悬浮图标栏，不保留宽栏文字模式。
+   1.5.0：移动端侧栏改成顶部横排标签（.is-rail-horizontal），这几条只管桌面竖栏。 */
+.compass-root:not(.is-rail-horizontal) .rail {
   width: 58px !important;
   padding: 8px !important;
   align-items: center !important;
@@ -4732,7 +4733,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   gap: 2.4px;
 }
 
-.compass-root .module {
+.compass-root:not(.is-rail-horizontal) .module {
   width: 44px !important;
   min-height: 38px !important;
   justify-content: center !important;
@@ -4740,8 +4741,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   padding: 0 !important;
 }
 
-.compass-root .module > span:not(.nav-icon),
-.compass-root .quill-label {
+.compass-root:not(.is-rail-horizontal) .module > span:not(.nav-icon),
+.compass-root:not(.is-rail-horizontal) .quill-label {
   display: none !important;
 }
 
@@ -4773,7 +4774,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   display: none;
 }
 
-.compass-root .sheet {
+.compass-root:not(.is-rail-horizontal) .sheet {
   margin: 16px 16px 16px var(--sheet-pad-left, 100px) !important;
   min-height: calc(100cqh - 32px) !important;
 }
@@ -8087,18 +8088,82 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .today-loop-rail .loop-node.is-checking{animation:loop-pop-rail .18s cubic-bezier(.22,1.4,.36,1)}
 .compass-root .loop-badge.miss{color:#c5372f;background:rgba(240,67,58,.12)}
 /* ============================================================================
-   1.4.0 移动端（iPad / iPhone）：UI 与桌面完全一致，不改任何布局。
-   做法是把 .compass-root 的布局宽固定成桌面设计宽 1440，再用 zoom 整页等比缩到屏宽；
-   高度由 view.ts 的 fitScale() 反算成「屏高 / 缩放比」，缩放后正好铺满整屏。
+   1.5.0 移动端（iPad / iPhone）：UI 与桌面完全一致，不改任何布局。
+   .compass-root 的布局宽固定成桌面设计宽 1440，整页 scale(屏宽/1440)（由 view.ts 的
+   fitScale() 写内联 transform；1.4.0 用的 zoom 在 iOS 的 WKWebView 里不生效，
+   正是裁切 / 留白 / 点击错位的根因）。高度同样反算成「屏高 / 缩放比」，缩放后正好铺满。
    桌面不加 .is-scaled，以下规则一条都不生效。
    ============================================================================ */
 .compass-root.is-scaled {
-  zoom: var(--tl-zoom, 0.82);
   transform-origin: top left;
-  contain: layout size style;
+  will-change: transform;
 }
 /* 缩放下画布与 #sheet 都按桌面尺寸排版，滚动交给 #sheet 自己 */
 .compass-root.is-scaled #sheet { overflow: auto; -webkit-overflow-scrolling: touch; }
+
+/* —— 侧栏改顶部横排标签栏：可点区域 44px 高，图标与文字都出来 ——
+   （这里一条 !important 都不用：原来那些带 !important 的桌面竖栏条目已经用
+    :not(.is-rail-horizontal) 排除了，剩下的靠特异性盖住 prototype.css 的基础样式） */
+.compass-root.is-rail-horizontal .rail {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  width: auto;
+  height: 62px;
+  padding: 0 12px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  border-radius: 0;
+  border-width: 0 0 1px 0;
+  box-shadow: 0 1px 0 rgba(16, 24, 40, .06), 0 6px 18px rgba(16, 24, 40, .07);
+}
+.compass-root.is-rail-horizontal .rail-top {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  padding-right: 4px;
+}
+.compass-root.is-rail-horizontal .rail .date-copy { display: block; }
+.compass-root.is-rail-horizontal .rail .day { font-size: 21px; letter-spacing: -1px; }
+.compass-root.is-rail-horizontal .rail-collapse { display: none; }
+.compass-root.is-rail-horizontal .rail-capture { margin: 0 4px 0 0; }
+.compass-root.is-rail-horizontal .quill-label { display: none; }
+.compass-root.is-rail-horizontal .rail #modules {
+  width: auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+}
+.compass-root.is-rail-horizontal .rail .module {
+  width: auto;
+  min-width: 52px;
+  min-height: 50px;
+  flex-direction: row;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 12px;
+}
+.compass-root.is-rail-horizontal .rail .module > span:not(.nav-icon) {
+  display: inline;
+  font-size: 13.5px;
+  line-height: 1;
+}
+.compass-root.is-rail-horizontal .rail .module.settings { margin: 0 0 0 auto; }
+.compass-root.is-rail-horizontal .rail .module[aria-current="page"] { box-shadow: 0 4px 12px rgba(47, 107, 237, .22); }
+/* 顶部一条占掉 58px：正文从这里开始，左右不留边（原来给左侧竖栏让的 100px 取消） */
+.compass-root.is-rail-horizontal .sheet {
+  margin: 0;
+  padding: 78px 24px 18px;
+  min-height: 100cqh;
+}
+.compass-root.is-rail-horizontal .page-head { display: none; }
+.compass-root.is-rail-horizontal .feedback { left: 24px; right: 24px; }
 
 /* 竖屏提示：整屏一张卡，点「仍然竖屏进入」关掉 */
 .compass-root .tl-rotate-hint {

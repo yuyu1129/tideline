@@ -386,8 +386,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ideas-index{padding-top:4px}
 .compass-root .heat-months{display:flex;justify-content:space-between;color:var(--secondary);font-size:12px;padding:0 4px;margin-bottom:16px}
 .compass-root .heat-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:5px}
-.compass-root .heat-cell{aspect-ratio:1;min-width:0;position:relative;border-radius:2px}
-.compass-root .heat-cell svg{width:100%;height:100%}
+.compass-root .heat-cell{aspect-ratio:1;min-width:0;min-height:11px;width:100%;position:relative;border-radius:2px}
+.compass-root .heat-cell svg{display:block;width:100%;height:100%}
 .compass-root .heat-cell.selected{outline:1px solid var(--ink);outline-offset:2px}
 .compass-root .heat-cell:disabled{opacity:.3}
 .compass-root .idea-filters{margin-top:30px;display:flex;align-items:flex-start;flex-direction:column;gap:13px}
@@ -2699,12 +2699,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    两行按原型常态的固定比例分（159 : 139，1440×900 时与 R39 逐像素对齐），内容多了、详情展开都在块里滚动，用手绘三角提示。 */
 .compass-root #today .below{grid-template-rows:minmax(0,159fr) minmax(0,139fr)}
 .compass-root #today .below .today-subsection{min-height:0;overflow:hidden}
-.compass-root #today .below :is(#habits, #trail, #investments, #questions, #past){flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.compass-root #today .below :is(#habits, #trail, #investments, #questions, #past, #yesterday){flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
 .compass-root #today .below #trail{max-height:none}
 .compass-root .today-empty small{flex:1 1 auto;min-width:9em}
 .compass-root #past .today-empty{width:100%;max-width:none}
 .compass-root #today blockquote#past:has(.today-empty){max-width:none;padding-left:0}
 .compass-root #today blockquote#past:has(.today-empty)::before{content:none}
+.compass-root #yesterday .yesterday-line{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.6;margin:3px 0}
+.compass-root #yesterday .yesterday-label{flex:none;width:4.2em;font-size:11px;color:var(--secondary)}
+.compass-root #yesterday .yesterday-line span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.compass-root #yesterday .yesterday-empty{font-size:12px;color:var(--secondary);margin:4px 0}
 /* 0.3（使用者 2026-11-08）：换页只剩纸面滑动，每页留几处可感知的手绘动态。
    用 steps() 按约 6 帧/秒跳动，像逐张描出来的手绘动画，也只让风景以低频重绘；
    过场关闭（data-motion="off"）或系统减少动态效果时全部停下。 */
@@ -3328,6 +3332,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root #thought .idea-source-clear{font-size:12px;color:var(--secondary);border-bottom:0;text-decoration:underline;text-underline-offset:3px;padding:1px 4px}
 .compass-root #thought .idea-source-clear:hover{color:var(--now)}
 
+/* 想法卡片整条悬停：iOS 风淡蓝灰轻染，柔和圆角与过渡，不压左侧展开竖条 */
+.compass-root #thought .idea-card{border-radius:12px;padding-left:10px;padding-right:10px;transition:background-color .16s ease;}
+.compass-root #thought .idea-card:hover{background:color-mix(in srgb,var(--now) 7%,transparent);}
+
 /* ⑤ #17 第 1 点：前景核心标题、高频主操作与当前选中态层级微调（保持纸本克制画风与背景插画零侵入） */
 .compass-root .focus-name{font-weight:500}
 .compass-root .today-section-mark,
@@ -3697,23 +3705,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* 苹果风视觉层：只覆盖颜色、字体、圆角、阴影、间距和装饰层；不改数据、路由、进度计算与交互。 */
 .compass-root {
   --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-  --apple-bg: #f5f5f7;
-  --apple-card: rgba(255, 255, 255, 0.86);
+  --apple-bg: #ffffff;
+  --apple-card: #ffffff;
   --apple-card-solid: #ffffff;
-  --apple-sidebar: rgba(255, 255, 255, 0.72);
-  --apple-border: rgba(0, 0, 0, 0.08);
-  --apple-border-strong: #d2d2d7;
+  --apple-sidebar: #ffffff;
+  --apple-border: #e5e5ea;
+  --apple-border-strong: #d1d1d6;
   --apple-text: #1d1d1f;
   --apple-secondary: #6e6e73;
-  --apple-muted: #86868b;
+  --apple-muted: #8e8e93;
   --apple-blue: #0071e3;
   --apple-blue-hover: #0077ed;
   --apple-blue-soft: rgba(0, 113, 227, 0.10);
   --apple-green: #34c759;
   --apple-orange: #ff9500;
   --apple-red: #ff3b30;
+  --apple-purple: #af52de;
+  --apple-fill: #f2f2f7;
+  --apple-fill-strong: #e5e5ea;
   --apple-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.06);
   --apple-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.05);
+  --apple-green-deep: #248a3d;
+  --apple-orange-deep: #b25e00;
+  --apple-red-deep: #d70015;
+  --apple-purple-deep: #8944a8;
   --apple-radius: 18px;
   --apple-radius-small: 10px;
 
@@ -3721,8 +3736,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --ink: var(--apple-text);
   --secondary: var(--apple-secondary);
   --muted: var(--apple-muted);
-  --line: #e6e6eb;
-  --tick: #e3e3e8;
+  --line: #e5e5ea;
+  --tick: #e5e5ea;
   --now: var(--apple-blue);
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
   --serif: var(--sans);
@@ -3762,6 +3777,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --apple-blue: #0a84ff;
   --apple-blue-hover: #409cff;
   --apple-blue-soft: rgba(10, 132, 255, 0.18);
+  --apple-green: #30d158;
+  --apple-orange: #ff9f0a;
+  --apple-red: #ff453a;
+  --apple-purple: #bf5af2;
+  --apple-fill: #2c2c2e;
+  --apple-fill-strong: #3a3a3c;
+  --apple-green-deep: #30d158;
+  --apple-orange-deep: #ff9f0a;
+  --apple-red-deep: #ff453a;
+  --apple-purple-deep: #bf5af2;
   --apple-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 38px rgba(0, 0, 0, 0.28);
   --apple-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.22), 0 5px 16px rgba(0, 0, 0, 0.22);
 
@@ -3805,10 +3830,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 .compass-root {
-  background:
-    radial-gradient(circle at 12% -10%, rgba(0, 113, 227, 0.08), transparent 34%),
-    radial-gradient(circle at 92% 0%, rgba(94, 92, 230, 0.07), transparent 30%),
-    var(--apple-bg);
+  background: var(--apple-bg);
   font-feature-settings: "ss01", "cv11";
   letter-spacing: -0.01em;
 }
@@ -4774,7 +4796,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   display: none;
 }
 
-.compass-root:not(.is-rail-horizontal) .sheet {
+.compass-root:not(.is-rail-horizontal) .sheet:not(:has(> #today.has-loop:not([hidden]))) {
   margin: 16px 16px 16px var(--sheet-pad-left, 100px) !important;
   min-height: calc(100cqh - 32px) !important;
 }
@@ -5081,9 +5103,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   color: var(--apple-secondary);
 }
 
-.compass-root .vitality-level.is-high { background: rgba(52, 199, 89, 0.14); color: #248a3d; }
+.compass-root .vitality-level.is-high { background: rgba(52, 199, 89, 0.14); color: var(--apple-green-deep); }
 .compass-root .vitality-level.is-medium { background: rgba(0, 113, 227, 0.12); color: var(--apple-blue); }
-.compass-root .vitality-level.is-low { background: rgba(255, 149, 0, 0.16); color: #b25e00; }
+.compass-root .vitality-level.is-low { background: rgba(255, 149, 0, 0.16); color: var(--apple-orange-deep); }
 
 .compass-root .vitality-grid {
   display: grid;
@@ -5201,7 +5223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 .compass-root .vitality-tags.is-avoid i {
-  color: #b25e00;
+  color: var(--apple-orange-deep);
   border-color: rgba(255, 149, 0, 0.22);
 }
 
@@ -5391,9 +5413,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font-weight: 700;
   background: rgba(120, 120, 128, 0.12);
 }
-.compass-root .vt-level.is-high { background: rgba(52, 199, 89, 0.14); color: #248a3d; }
+.compass-root .vt-level.is-high { background: rgba(52, 199, 89, 0.14); color: var(--apple-green-deep); }
 .compass-root .vt-level.is-medium { background: rgba(0, 113, 227, 0.12); color: var(--apple-blue); }
-.compass-root .vt-level.is-low { background: rgba(255, 149, 0, 0.16); color: #b25e00; }
+.compass-root .vt-level.is-low { background: rgba(255, 149, 0, 0.16); color: var(--apple-orange-deep); }
 
 .compass-root .vt-slot-grid {
   display: grid;
@@ -5549,24 +5571,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .vt-prevention { color: var(--apple-secondary); }
 
 .compass-root .vt-level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.compass-root .vt-level-card { padding: 12px; border: 1px solid var(--apple-border); border-radius: 16px; background: rgba(255,255,255,.42); }
+.compass-root .vt-level-card { padding: 12px; border: 1px solid var(--apple-border); border-radius: 16px; background: #fff; }
 .compass-root[data-theme="night"] .vt-level-card { background: rgba(255,255,255,.04); }
 .compass-root .vt-level-card h3 { margin: 0 0 8px; font-size: 14px; }
 .compass-root .vt-level-card ul { margin: 0 0 10px; padding-left: 18px; color: var(--apple-secondary); font-size: 12px; line-height: 1.65; }
 .compass-root .vt-level-card li { margin-bottom: 5px; }
 .compass-root .vt-level-card .vt-primary { width: 100%; }
-.compass-root .vt-level-card.is-low h3 { color: #b25e00; }
+.compass-root .vt-level-card.is-low h3 { color: var(--apple-orange-deep); }
 .compass-root .vt-level-card.is-medium h3 { color: var(--apple-blue); }
-.compass-root .vt-level-card.is-high h3 { color: #b02a37; }
+.compass-root .vt-level-card.is-high h3 { color: var(--apple-red-deep); }
 
 .compass-root .vt-recent { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .compass-root .vt-recent > b { font-size: 13px; color: var(--apple-text); }
 .compass-root .vt-mini-entry { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--apple-secondary); }
 .compass-root .vt-mini-entry time { margin-left: auto; }
 .compass-root .vt-badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(120,120,128,.14); }
-.compass-root .vt-badge.is-轻度 { color: #b25e00; }
+.compass-root .vt-badge.is-轻度 { color: var(--apple-orange-deep); }
 .compass-root .vt-badge.is-中度 { color: var(--apple-blue); }
-.compass-root .vt-badge.is-重度 { color: #b02a37; }
+.compass-root .vt-badge.is-重度 { color: var(--apple-red-deep); }
 
 .compass-root .vt-counts { display: flex; gap: 10px; font-size: 12px; color: var(--apple-secondary); }
 .compass-root .vt-counts b { color: var(--apple-text); }
@@ -5743,7 +5765,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   background: currentColor;
 }
 .compass-root .vt-metric.is-blue { color: var(--apple-blue); }
-.compass-root .vt-metric.is-violet { color: #7a5cff; }
+.compass-root .vt-metric.is-violet { color: var(--apple-purple-deep); }
 .compass-root .vt-metric.is-green { color: var(--apple-green); }
 .compass-root .vt-metric.is-orange { color: var(--apple-orange); }
 .compass-root .vt-metric.is-blue .vt-metric-bar::after { width: 72%; }
@@ -5778,8 +5800,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 .compass-root .vt-pillar h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.02em; }
 .compass-root .vt-pillar p { margin: 0; color: var(--apple-secondary); font-size: 13px; line-height: 1.65; }
-.compass-root .vt-pillar.is-violet .vt-pillar-no { background: rgba(122,92,255,.12); color: #7a5cff; }
-.compass-root .vt-pillar.is-green .vt-pillar-no { background: rgba(52,199,89,.14); color: #248a3d; }
+.compass-root .vt-pillar.is-violet .vt-pillar-no { background: rgba(175,82,222,.12); color: var(--apple-purple-deep); }
+.compass-root .vt-pillar.is-green .vt-pillar-no { background: rgba(52,199,89,.14); color: var(--apple-green-deep); }
 
 .compass-root .vt-grid {
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -6133,7 +6155,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .tl-study-options { grid-template-columns:repeat(2,1fr); }
 .compass-root .tl-study-section-title { margin:20px 0 10px; font-size:14px; color:#111827; }
 .compass-root .tl-study-list { display:flex; flex-direction:column; gap:9px; }
-.compass-root .tl-study-row, .compass-root .tl-study-card { display:flex; align-items:center; gap:12px; padding:13px 14px; border:1px solid rgba(17,24,39,.08); border-radius:18px; background:rgba(255,255,255,.78); box-shadow:0 5px 16px rgba(15,23,42,.05); }
+.compass-root .tl-study-row, .compass-root .tl-study-card { display:flex; align-items:center; gap:12px; padding:13px 14px; border:1px solid var(--apple-border); border-radius:18px; background:#fff; box-shadow:0 5px 16px rgba(15,23,42,.05); }
 .compass-root .tl-study-card { display:block; }
 .compass-root .tl-study-row-main { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
 .compass-root .tl-study-row-main b { font-size:13.5px; color:#111827; line-height:1.45; word-break:break-word; }
@@ -6257,9 +6279,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   background: color-mix(in srgb, var(--now) 7%, transparent);
   border-radius: 14px;
 }
-.compass-root #thought .plan-task[data-prio="high"] { background: color-mix(in srgb, #E5484D 8%, transparent); }
-.compass-root #thought .plan-task[data-prio="medium"] { background: color-mix(in srgb, #E5A13D 9%, transparent); }
-.compass-root #thought .plan-task[data-prio="low"] { background: color-mix(in srgb, #98A2B3 8%, transparent); }
+.compass-root #thought .plan-task[data-prio="high"] { background: color-mix(in srgb, var(--apple-red) 10%, transparent); }
+.compass-root #thought .plan-task[data-prio="medium"] { background: color-mix(in srgb, var(--apple-orange) 11%, transparent); }
+.compass-root #thought .plan-task[data-prio="low"] { background: color-mix(in srgb, #8e8e93 10%, transparent); }
 .compass-root #thought .plan-task { grid-column: 1 / -1; }
 
 /* ===== 规划区：点击任务标题 → 可编辑详情浮窗 ===== */
@@ -6609,7 +6631,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .vt-week-bar.is-today { color: inherit; font-weight: 800; }
 .compass-root .vt-week-bar.is-active { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 45%, transparent); }
 .compass-root .vt-metric.is-blue .vt-week-bar { color: var(--apple-blue); }
-.compass-root .vt-metric.is-violet .vt-week-bar { color: #7a5cff; }
+.compass-root .vt-metric.is-violet .vt-week-bar { color: var(--apple-purple-deep); }
 .compass-root .vt-metric.is-green .vt-week-bar { color: var(--apple-green); }
 .compass-root .vt-metric.is-orange .vt-week-bar { color: var(--apple-orange); }
 .compass-root .vt-metric-week { display: block; margin-top: 2px; color: var(--apple-muted); font-size: 10px; letter-spacing: .1em; }
@@ -7116,6 +7138,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .paper-memory .mem-error { color: #b3261e; }
 
 /* 图12 精神自测浮层：右上角小窗（内容取自 #vitality，每 3 小时自动弹一次，可收起） */
+.compass-root .idea-menu-mask{position:fixed;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);padding:16px}
+.compass-root .idea-menu-mask[hidden]{display:none}
+.compass-root .idea-menu-card{width:min(420px,92vw);max-height:86vh;overflow:auto;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--apple-border);box-shadow:0 18px 44px rgba(31,41,55,.16)}
+.compass-root .focus-menu-mask{position:fixed;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);padding:16px}
+.compass-root .focus-menu-mask[hidden]{display:none}
+.compass-root .focus-menu-card{width:min(420px,92vw);max-height:86vh;overflow:auto;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--apple-border);box-shadow:0 18px 44px rgba(31,41,55,.16)}
+.compass-root .effort-mask{position:fixed;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);padding:16px}
+.compass-root .effort-mask[hidden]{display:none}
+.compass-root .effort-mask > #today-effort-pop{position:static;width:min(380px,92vw);max-height:86vh;overflow:auto;border-radius:20px;box-shadow:0 18px 44px rgba(31,41,55,.16)}
+.compass-root .done-pop-mask{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);padding:16px}
+.compass-root .done-pop-mask[hidden]{display:none}
+.compass-root .done-pop-mask > #today-done-pop{position:static;left:auto;bottom:auto;transform:none;width:min(380px,92vw);max-height:86vh;overflow:auto}
+.compass-root .vq-mask{position:fixed;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);padding:16px}
+.compass-root .vq-mask[hidden]{display:none}
+.compass-root .vq-mask > .vq-pop{position:static;top:auto;right:auto;z-index:auto}
 .compass-root .vq-pop {
   position: fixed;
   top: 76px;
@@ -7287,13 +7324,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-modal.is-open{display:flex}
 .compass-root .ring-modal[hidden]{display:none}
 .compass-root .ring-modal-box{display:flex;flex-direction:column;align-items:center;gap:12px;
-  width:100%;max-width:min(560px,92vw);max-height:86vh;overflow:auto;scrollbar-width:thin}
+  width:100%;max-width:min(560px,92vw);height:86vh;max-height:86vh;overflow:auto;scrollbar-width:thin}
 .compass-root .ring-modal-box > .ring-form,
 .compass-root .ring-modal-box > .ring-task-panel,
-.compass-root .ring-modal-box > .ring-add-menu{position:static;right:auto;top:auto;left:auto;bottom:auto;margin:0}
-.compass-root .ring-modal-box > .ring-form{width:min(320px,88vw);max-height:86vh;overflow:auto}
+.compass-root .ring-modal-box > .ring-add-menu,
+.compass-root .ring-modal-box > .ring-log{position:static;right:auto;top:auto;left:auto;bottom:auto;margin:0}
+.compass-root .ring-modal-box > .ring-form{width:min(380px,92vw);max-height:86vh;overflow:auto}
 .compass-root .ring-modal-box > .ring-task-panel{width:min(340px,90vw);max-height:86vh}
 .compass-root .ring-modal-box > .ring-add-menu{width:min(280px,88vw)}
+.compass-root .ring-modal-box > .ring-log{width:min(392px,92vw);flex:1 1 auto;min-height:0;max-height:86vh;display:flex;flex-direction:column;gap:10px;
+  padding:16px;border-radius:20px;background:#ffffff;border:1px solid var(--apple-border);
+  box-shadow:0 18px 44px rgba(31,41,55,.16);backdrop-filter:none;-webkit-backdrop-filter:none}
+.compass-root .ring-modal-box > .ring-log:has(.ring-tl){background:#ffffff;border:0;border-radius:20px;box-shadow:0 18px 44px rgba(31,41,55,.16);backdrop-filter:none;-webkit-backdrop-filter:none}
+.compass-root .ring-modal-box > .ring-log .ring-log-list{flex:1;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding-right:2px}
+/* 弹窗内记录面板：卡片与内部元素全部不透明白（内层用浅灰分层，不再半透明透灰） */
+.compass-root .ring-modal-box > .ring-log .ring-log-tab{background:#ffffff}
+.compass-root .ring-modal-box > .ring-log .ring-log-tab.is-on{background:rgba(52,120,246,.1)}
+.compass-root .ring-modal-box > .ring-log .ring-log-row{background:#f5f5f7}
+.compass-root .ring-modal-box > .ring-log .ring-tl-meta{background:#f5f5f7}
+.compass-root .ring-modal-box > .ring-log .ring-tl-switch{background:#f2f2f7}
+.compass-root .ring-modal-box > .ring-log .ring-tl-block{background:#ffffff}
+.compass-root .ring-modal-box > .ring-log .ring-tl-chip{background:#f2f2f7}
 /* 左右栏拖拽手柄：贴左栏右缘的一条竖条，拖它实时调宽，松手记忆 */
 .compass-root .ring-resizer{position:absolute;right:-3px;top:0;bottom:0;width:8px;z-index:15;
   display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:pan-y}
@@ -7365,35 +7416,47 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-tools .ring-tool-clock{font-size:12px;font-weight:850;color:#5f665c;font-variant-numeric:tabular-nums;padding:0 6px 0 4px}
 .compass-root .ring-tools .ring-tool-primary{background:#3478f6;color:#fff;padding:0 14px;box-shadow:0 8px 18px rgba(52,120,246,.28)}
 .compass-root .ring-tools .ring-tool-primary:hover{background:#2a68db}
-.compass-root .ring-form{position:absolute;right:16px;top:64px;z-index:12;width:308px;padding:12px;border-radius:18px;background:rgba(255,255,255,.92);
-  border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 44px rgba(31,41,55,.16);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
-  display:flex;flex-direction:column;gap:7px;font-size:12px}
+.compass-root .ring-form{position:absolute;right:16px;top:64px;z-index:12;width:356px;padding:16px;border-radius:20px;background:#fff;
+  border:1px solid var(--apple-border);box-shadow:0 18px 44px rgba(31,41,55,.16);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  display:flex;flex-direction:column;gap:10px;font-size:13px}
 .compass-root .ring-form[hidden]{display:none}
-.compass-root .ring-form-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:850;letter-spacing:.06em;color:#687064;padding:0 2px}
-.compass-root .ring-form-head button{width:22px;height:22px;border:0;border-radius:11px;background:rgba(118,118,128,.12);color:#48484a;cursor:pointer;line-height:1}
-.compass-root .ring-form-row{display:flex;gap:6px}
-.compass-root .ring-form input{height:32px;padding:0 10px;border:1px solid #e5e9dd;border-radius:11px;background:#fff;color:#20242a;font-size:12.5px;outline:none}
+.compass-root .ring-form-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:850;letter-spacing:.06em;color:#687064;padding:0 2px}
+.compass-root .ring-form-head button{width:24px;height:24px;border:0;border-radius:12px;background:rgba(118,118,128,.12);color:#48484a;cursor:pointer;line-height:1}
+.compass-root .ring-form-row{display:flex;gap:8px}
+.compass-root .ring-form input{height:36px;padding:0 12px;border:1px solid var(--apple-border);border-radius:12px;background:#fff;color:#20242a;font-size:13px;outline:none}
 .compass-root .ring-form input:focus{border-color:#a9c6ff}
 .compass-root .ring-form-time,.compass-root .ring-form-end{flex:1 1 0;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
 .compass-root .ring-form-title{width:100%}
 .compass-root .ring-form-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.compass-root .ring-form-kinds{display:flex;gap:4px;flex-wrap:wrap}
-.compass-root .ring-form-kinds button{height:24px;padding:0 9px;border:1px solid #e5e9dd;border-radius:999px;background:#fff;color:#8e8e93;font-size:11px;font-weight:750;cursor:pointer}
+.compass-root .ring-form-kinds{display:flex;gap:5px;flex-wrap:wrap}
+.compass-root .ring-form-kinds button{height:28px;padding:0 11px;border:1px solid var(--apple-border);border-radius:999px;background:#fff;color:#8e8e93;font-size:12px;font-weight:750;cursor:pointer}
 .compass-root .ring-form-kinds button.is-on{background:rgba(52,120,246,.1);border-color:rgba(52,120,246,.32);color:#2a68db}
-.compass-root .ring-form-save{flex:0 0 auto;height:30px;padding:0 14px;border:0;border-radius:11px;background:#3478f6;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.compass-root .ring-form-save{flex:0 0 auto;height:42px;padding:0 18px;border:0;border-radius:14px;background:#3478f6;color:#fff;font-size:13.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+.compass-root .ring-form-extra{display:flex;flex-direction:column;gap:10px;padding-top:2px}
+.compass-root .ring-form-extra[hidden]{display:none}
+.compass-root .ring-form-field{display:flex;flex-direction:column;gap:5px}
+.compass-root .ring-form-label{font-size:11.5px;font-weight:750;color:#9a9a9f;letter-spacing:.02em}
+.compass-root .ring-form-prio{display:flex;gap:5px}
+.compass-root .ring-form-prio button{height:32px;flex:1 1 0;border:1px solid var(--apple-border);border-radius:11px;background:#fff;color:var(--apple-secondary);font-size:12.5px;font-weight:750;cursor:pointer}
+.compass-root .ring-form-prio button[data-prio="high"].is-on{background:rgba(255,59,48,.10);border-color:rgba(255,59,48,.32);color:var(--apple-red-deep)}
+.compass-root .ring-form-prio button[data-prio="medium"].is-on{background:rgba(255,149,0,.12);border-color:rgba(255,149,0,.32);color:var(--apple-orange-deep)}
+.compass-root .ring-form-prio button[data-prio="low"].is-on{background:rgba(142,142,147,.12);border-color:rgba(142,142,147,.32);color:var(--apple-secondary)}
+.compass-root .ring-form-duration{width:100%}
+.compass-root .ring-form-desc{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--apple-border);border-radius:12px;background:#fff;color:#20242a;font-size:13px;line-height:1.45;outline:none;resize:vertical;font-family:inherit}
+.compass-root .ring-form-desc:focus{border-color:#a9c6ff}
 .compass-root .ring-mood{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px}
 .compass-root .ring-mood[hidden]{display:none}
-.compass-root .ring-mood-label{font-size:11px;font-weight:750;color:#9a9a9f;letter-spacing:.02em}
+.compass-root .ring-mood-label{font-size:11px;font-weight:750;color:var(--apple-muted);letter-spacing:.02em}
 .compass-root .ring-mood-chips{display:flex;flex-wrap:wrap;gap:5px}
-.compass-root .ring-mood-chip{height:26px;padding:0 11px;border:1px solid #e5e9dd;border-radius:999px;background:#fff;color:#7d8479;font-size:11.5px;font-weight:750;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.compass-root .ring-mood-chip:hover{background:#f6f8f1}
-.compass-root .ring-mood-chip.is-on{background:rgba(52,120,246,.1);border-color:rgba(52,120,246,.32);color:#2a68db}
+.compass-root .ring-mood-chip{height:26px;padding:0 11px;border:1px solid var(--apple-border);border-radius:999px;background:#fff;color:var(--apple-secondary);font-size:11.5px;font-weight:750;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.compass-root .ring-mood-chip:hover{background:var(--apple-fill)}
+.compass-root .ring-mood-chip.is-on{background:var(--apple-blue-soft);border-color:rgba(0,113,227,.32);color:var(--apple-blue)}
 .compass-root .ring-more{position:relative;display:flex;flex:0 0 auto}
 .compass-root .ring-more-btn{gap:2px;flex:0 0 auto;padding:0 8px}
 .compass-root .ring-more-caret{font-size:10px;color:#a6aba1;line-height:1}
 .compass-root .ring-more-btn[aria-expanded="true"]{background:rgba(118,118,128,.12)}
-.compass-root .ring-more-menu{position:absolute;right:0;top:40px;z-index:14;width:116px;display:flex;flex-direction:column;gap:2px;padding:5px;border:1px solid rgba(255,255,255,.7);border-radius:14px;
-  background:rgba(255,255,255,.94);box-shadow:0 16px 38px rgba(23,26,22,.16);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.compass-root .ring-more-menu{position:absolute;right:0;top:40px;z-index:14;width:116px;display:flex;flex-direction:column;gap:2px;padding:5px;border:1px solid var(--apple-border);border-radius:14px;
+  background:#fff;box-shadow:0 16px 38px rgba(23,26,22,.16);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .compass-root .ring-more-menu[hidden]{display:none}
 .compass-root .ring-more-menu button{height:30px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#3a4038;font-size:12.5px;font-weight:700;text-align:left;cursor:pointer}
 .compass-root .ring-more-menu button:hover{background:rgba(52,120,246,.09);color:#2a68db}
@@ -7422,7 +7485,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-tl-line{position:absolute;left:50px;right:8px;height:0;border-top:1px dashed rgba(160,170,155,.35)}
 .compass-root .ring-tl-line[data-lv="3"]{border-top-color:rgba(47,143,99,.28)}
 .compass-root .ring-tl-line[data-lv="1"]{border-top-color:rgba(176,180,171,.28)}
-.compass-root .ring-tl-block{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 9px 7px 12px;border:1px solid rgba(255,255,255,.8);border-radius:12px;
+.compass-root .ring-tl-block{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 9px 7px 12px;border:1px solid var(--apple-border);border-radius:12px;
   background:rgba(255,255,255,.82);box-shadow:0 6px 16px rgba(31,41,55,.07);text-align:left;cursor:pointer;overflow:hidden;
   transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
 .compass-root .ring-tl-block:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(31,41,55,.12)}
@@ -7453,8 +7516,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-tl-grip{position:absolute;right:6px;top:7px;width:10px;height:14px;opacity:.35;
   background-image:radial-gradient(currentColor 1.2px,transparent 1.3px);background-size:5px 5px;color:#7d8479;cursor:grab}
 .compass-root .ring-tl-block:hover .ring-tl-grip{opacity:.7}
-.compass-root .ring-tl-lv{position:absolute;z-index:8;display:flex;align-items:center;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.85);border-radius:11px;
-  background:rgba(255,255,255,.96);box-shadow:0 10px 26px rgba(23,26,22,.14)}
+.compass-root .ring-tl-lv{position:absolute;z-index:8;display:flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--apple-border);border-radius:11px;
+  background:#fff;box-shadow:0 10px 26px rgba(23,26,22,.14)}
 .compass-root .ring-tl-lv-label{padding:0 4px 0 3px;color:#a6aba1;font-size:10px;font-weight:800;letter-spacing:.04em}
 .compass-root .ring-tl-lv button{height:22px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#6b7267;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .compass-root .ring-tl-lv button:hover{background:rgba(118,118,128,.1)}
@@ -7474,7 +7537,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-tl-dsec{display:flex;align-items:center;gap:8px}
 .compass-root .ring-tl-dlabel{flex:0 0 40px;color:#a6aba1;font-size:10.5px;font-weight:850;letter-spacing:.02em}
 .compass-root .ring-tl-drow{display:flex;gap:4px;flex-wrap:wrap}
-.compass-root .ring-tl-drow button{height:24px;padding:0 9px;border:1px solid #e5e9dd;border-radius:8px;background:#fff;color:#5f665c;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.compass-root .ring-tl-drow button{height:24px;padding:0 9px;border:1px solid var(--apple-border);border-radius:8px;background:#fff;color:#5f665c;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .compass-root .ring-tl-drow button:hover{border-color:rgba(52,120,246,.35);color:#2a68db}
 .compass-root .ring-tl-drow button.is-on{background:rgba(52,120,246,.1);border-color:rgba(52,120,246,.32);color:#2a68db}
 .compass-root .ring-tl-dmenu{display:flex;flex-direction:column;gap:1px;padding:4px 0;border-top:1px solid #eef1e8;border-bottom:1px solid #eef1e8}
@@ -7490,7 +7553,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-tl-dpick-head{display:flex;align-items:center;justify-content:space-between;color:#8b9185;font-size:10.5px;font-weight:850}
 .compass-root .ring-tl-dpick-head button{border:0;background:transparent;color:#2a68db;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
 .compass-root .ring-tl-dpick-list{display:flex;flex-wrap:wrap;gap:4px;max-height:132px;overflow-y:auto}
-.compass-root .ring-tl-dpick-list button{height:24px;max-width:100%;padding:0 9px;border:1px solid #e5e9dd;border-radius:999px;background:#fff;color:#3a4038;
+.compass-root .ring-tl-dpick-list button{height:24px;max-width:100%;padding:0 9px;border:1px solid var(--apple-border);border-radius:999px;background:#fff;color:#3a4038;
   font:inherit;font-size:11px;font-weight:750;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .compass-root .ring-tl-dpick-list button:hover{border-color:rgba(52,120,246,.35);color:#2a68db}
 .compass-root .ring-tl-dpick-list button.is-on{background:rgba(52,120,246,.1);border-color:rgba(52,120,246,.32);color:#2a68db}
@@ -7505,7 +7568,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-task-panel{position:absolute;right:8px;top:8px;bottom:8px;width:246px;z-index:14;display:flex}
 .compass-root .ring-task-panel[hidden]{display:none}
 .compass-root .ring-task-panel .ring-tl-drawer{position:static;right:auto;top:auto;bottom:auto;width:100%;height:100%;overflow:auto;
-  border:1px solid rgba(255,255,255,.86);border-radius:16px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px rgba(23,26,22,.16);
+  border:1px solid var(--apple-border);border-radius:16px;background:#fff;box-shadow:0 18px 40px rgba(23,26,22,.16);
   animation:ringDrawerIn .24s cubic-bezier(.22,1,.36,1)}
 /* 环上任务卡最前面的完成圆圈（和轴上块、任务页同一颗），绝对定位到卡片左缘，不占文字行 */
 .compass-root .ring-card{padding-left:30px}
@@ -7517,7 +7580,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-card-check:hover{border-color:#2f8f63}
 .compass-root .ring-card-check.is-done{border-color:#2f8f63;background:#2f8f63}
 .compass-root .ring-tl-drawer{position:absolute;right:0;top:56px;bottom:0;z-index:9;width:238px;display:flex;flex-direction:column;gap:9px;
-  padding:12px 13px 12px;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,255,255,.97);
+  padding:12px 13px 12px;border:1px solid var(--apple-border);border-radius:16px;background:#fff;
   box-shadow:0 18px 40px rgba(23,26,22,.16);animation:ringDrawerIn .24s cubic-bezier(.22,1,.36,1)}
 .compass-root .ring-tl-drawer-head{display:flex;align-items:flex-start;gap:7px}
 .compass-root .ring-tl-drawer-head .ring-tl-bar{position:static;flex:0 0 4px;width:4px;height:15px;margin-top:2px;border-radius:2px}
@@ -7545,11 +7608,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-form-meta{align-items:center;gap:6px}
 .compass-root .ring-form-date{flex:1 1 0;min-width:0;height:30px}
 .compass-root .ring-form-tagwrap{position:relative;flex:0 0 auto}
-.compass-root .ring-form-tag{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border:1px solid #e5e9dd;border-radius:11px;background:#fff;color:#7d8479;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.compass-root .ring-form-tag{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border:1px solid var(--apple-border);border-radius:11px;background:#fff;color:#7d8479;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .compass-root .ring-form-tag.is-on{border-color:rgba(52,120,246,.32);background:rgba(52,120,246,.08);color:#2a68db}
 .compass-root .ring-form-tag i{font-style:normal;font-size:9px;color:#a6aba1}
 .compass-root .ring-form-tags{position:absolute;right:0;top:34px;z-index:6;width:170px;max-height:186px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:5px;
-  border:1px solid rgba(255,255,255,.8);border-radius:12px;background:rgba(255,255,255,.97);box-shadow:0 16px 36px rgba(23,26,22,.16)}
+  border:1px solid var(--apple-border);border-radius:12px;background:#fff;box-shadow:0 16px 36px rgba(23,26,22,.16)}
 .compass-root .ring-form-tags[hidden]{display:none}
 .compass-root .ring-form-tags button{height:26px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#3a4038;font:inherit;font-size:11.5px;font-weight:750;text-align:left;cursor:pointer}
 .compass-root .ring-form-tags button:hover{background:rgba(52,120,246,.09);color:#2a68db}
@@ -7560,12 +7623,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-slot .ring-card[data-lv="2"]{background:#f3ead9}
 .compass-root .ring-slot .ring-card[data-lv="3"]{background:#f6e2e0}
 .compass-root .ring-slot.active .ring-card{background:transparent}
-.compass-root .ring-add{width:46px;height:46px;padding:0;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.86);color:#20242a;font-size:22px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+.compass-root .ring-add{width:46px;height:46px;padding:0;border:1px solid var(--apple-border);border-radius:50%;background:#fff;color:#20242a;font-size:22px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 26px rgba(23,26,22,.14);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);transition:transform .16s ease,background .16s ease}
 .compass-root .ring-add:hover{background:#fff;transform:scale(1.04)}
 .compass-root .ring-add[aria-expanded="true"]{background:#20242a;color:#fff;border-color:transparent}
-.compass-root .ring-add-menu{position:absolute;left:-6px;top:56px;width:184px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;border:1px solid rgba(255,255,255,.7);border-radius:16px;
-  background:rgba(255,255,255,.95);box-shadow:0 20px 44px rgba(23,26,22,.18);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.compass-root .ring-add-menu{position:absolute;left:-6px;top:56px;width:184px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;border:1px solid var(--apple-border);border-radius:16px;
+  background:#fff;box-shadow:0 20px 44px rgba(23,26,22,.18);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .compass-root .ring-add-menu[hidden]{display:none}
 .compass-root .ring-add-menu button{height:56px;padding:0;border:0;border-radius:12px;background:transparent;color:#3a4038;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:700;line-height:1}
@@ -7590,7 +7653,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .compass-root .ring-log[hidden]{display:none}
 .compass-root .ring-log-tabs{display:flex;flex-wrap:wrap;gap:4px}
-.compass-root .ring-log-tab{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border:1px solid #e5e9dd;border-radius:999px;background:rgba(255,255,255,.8);color:#7d8479;font-size:11px;font-weight:750;cursor:pointer}
+.compass-root .ring-log-tab{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border:1px solid var(--apple-border);border-radius:999px;background:rgba(255,255,255,.8);color:#7d8479;font-size:11px;font-weight:750;cursor:pointer}
 .compass-root .ring-log-tab i{font-style:normal;font-size:10px;font-weight:800;color:#a6aba1}
 .compass-root .ring-log-tab.is-on{background:rgba(52,120,246,.1);border-color:rgba(52,120,246,.32);color:#2a68db}
 .compass-root .ring-log-tab.is-on i{color:#2a68db}
@@ -7658,7 +7721,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   -webkit-backdrop-filter:blur(22px) saturate(1.06);backdrop-filter:blur(22px) saturate(1.06);
   box-shadow:none}
 /* 2C 纸面压暗一档：只在今日页（环形常驻）生效，让玻璃有层次 */
-.compass-root.ring-docked:has(#today:not([hidden])){background:color-mix(in srgb, var(--paper) 88%, #a8aea6)}
+.compass-root.ring-docked:has(#today:not([hidden])){background:var(--apple-bg)}
 /* 4A 坞里的那颗图标跟「＋」同一条竖轴，叠在它上面 */
 .compass-root .ring-dock{top:378px}
 /* 轴块三段拖拽：上下沿 10px 是改时间的把手，中间整块平移 */
@@ -7707,7 +7770,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 .compass-root .loop-stage{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(20,30,25,.05);overflow:hidden;transition:box-shadow .22s}
 .compass-root .loop-stage.is-open{box-shadow:0 12px 30px rgba(30,45,70,.13);outline:1.5px solid rgba(47,107,237,.26);outline-offset:-1.5px}
-.compass-root .loop-stage.is-done:not(.is-open){background:rgba(47,107,237,.07);box-shadow:none}
+.compass-root .loop-stage.is-done:not(.is-open){background:#fff;box-shadow:none}
 .compass-root .loop-stage-head{display:flex;align-items:center;gap:9px;padding:11px 13px;cursor:pointer;user-select:none}
 .compass-root .loop-ico{width:26px;height:26px;flex:none;border-radius:50%;background:rgba(120,124,130,.1);color:#5c6360;font-style:normal;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .compass-root .loop-stage.is-open .loop-ico{background:rgba(47,107,237,.13);color:#2f6bed}
@@ -7806,7 +7869,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* ================= 今日闭环 v2：按定稿网页重画（覆盖旧的搬板块写法） ================= */
 .compass-root #today.has-loop{display:flex;flex-direction:column;gap:0;height:auto;min-height:0;padding-bottom:0;overflow:hidden}
 .compass-root .today-loop{display:flex;align-items:stretch;width:100%;height:100%;min-height:0;gap:0}
-.compass-root .today-loop-col{flex:1;min-width:0;overflow:hidden;position:relative;padding:6px 14px 6px 2px;display:block}
+.compass-root .today-loop-col{flex:1;min-width:0;overflow:hidden;position:relative;padding:6px 0;display:block}
 .compass-root .today-loop-col::-webkit-scrollbar{width:6px}
 .compass-root .today-loop-col::-webkit-scrollbar-thumb{background:rgba(23,26,22,.15);border-radius:3px}
 
@@ -7824,7 +7887,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 /* 阶段卡 */
 .compass-root .loop-stage{background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(20,30,25,.05),0 8px 24px rgba(20,30,25,.04);overflow:hidden;transition:box-shadow .28s,transform .28s,background .28s;flex:none}
-.compass-root .loop-stage.is-done:not(.is-open){background:rgba(47,107,237,.055);box-shadow:none}
+.compass-root .loop-stage.is-done:not(.is-open){background:#fff;box-shadow:none}
 .compass-root .loop-stage.is-open{box-shadow:0 14px 40px rgba(30,45,70,.14);outline:1.5px solid rgba(47,107,237,.22);outline-offset:-1.5px}
 /* 第 11 轮：当前卡的放大统一由文件末尾那条 .loop-stage.is-now 的 transform 负责，这里不再单独缩一下（两条同时命中会互相盖） */
 .compass-root .loop-stage.is-now.is-open{transform:scale(1.028)}
@@ -7947,25 +8010,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes loop-pulse{0%,100%{box-shadow:0 0 0 3.5px rgba(47,107,237,.15)}50%{box-shadow:0 0 0 6px rgba(47,107,237,.07)}}
 
 /* 弹层 */
-.compass-root .loop-mask{position:fixed;inset:0;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:70;animation:loop-fade .18s ease-out}
-.compass-root .loop-sheet{width:min(380px,90vw);background:#fdfcf9;border-radius:24px;padding:18px;box-shadow:0 28px 70px rgba(20,30,25,.3);animation:loop-rise .26s cubic-bezier(.22,1,.36,1)}
-.compass-root .loop-sheet h4{margin:0 0 3px;font-size:16px;font-weight:800}
-.compass-root .loop-opts{display:flex;flex-direction:column;gap:7px}
-.compass-root .loop-opts button{border:1px solid rgba(23,26,22,.1);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .16s,transform .16s}
-.compass-root .loop-opts button:hover{border-color:#2f6bed;color:#2f6bed;transform:translateY(-1px)}
-.compass-root .loop-opts button small{display:block;font-weight:600;color:#9aa0a8;font-size:10.5px;margin-top:1px}
-.compass-root .loop-rules{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow-y:auto}
-.compass-root .loop-rrow{display:flex;align-items:center;gap:8px;border:1px solid rgba(23,26,22,.08);border-radius:13px;padding:8px 10px}
-.compass-root .loop-rt{flex:1;min-width:0}
-.compass-root .loop-rt b{display:block;font-size:12px;font-weight:800}
-.compass-root .loop-rt small{display:block;font-size:10px;font-weight:600;color:#9aa0a8;margin-top:1px}
-.compass-root .loop-rg{border:0;border-radius:8px;padding:3px 9px;font:inherit;font-size:10px;font-weight:800;background:rgba(118,118,128,.12);color:#9aa0a8;cursor:pointer}
-.compass-root .loop-rg.on{background:rgba(47,143,99,.16);color:#2f8f63}
-.compass-root .loop-rd{border:0;background:transparent;font-size:15px;line-height:1;color:#c4cac2;cursor:pointer}
-.compass-root .loop-rd:hover{color:#d9534f}
-.compass-root .loop-new{margin-top:10px;display:flex;flex-direction:column;gap:7px}
-.compass-root .loop-new-row{display:flex;gap:6px;flex-wrap:wrap}
-.compass-root .loop-in{flex:1;min-width:0;border:1px solid rgba(23,26,22,.12);border-radius:10px;background:#fff;padding:6px 8px;font:inherit;font-size:11px;font-weight:700;color:#1f2328}
+/* 闭环遮罩挂在 body 顶层（避开 .compass-root 的缩放 transform），选择器需同时覆盖 root 内与 body 顶层 */
+.compass-root .loop-mask, body > .loop-mask{position:fixed;inset:0;background:rgba(28,34,30,.34);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:70;animation:loop-fade .18s ease-out}
+.compass-root .loop-sheet, body > .loop-mask > .loop-sheet{width:min(380px,90vw);background:#fdfcf9;border-radius:24px;padding:18px;box-shadow:0 28px 70px rgba(20,30,25,.3);animation:loop-rise .26s cubic-bezier(.22,1,.36,1)}
+.compass-root .loop-sheet h4, body > .loop-mask > .loop-sheet h4{margin:0 0 3px;font-size:16px;font-weight:800}
+.compass-root .loop-sub, body > .loop-mask .loop-sub{margin:0 0 10px;font-size:11.5px;color:#9aa0a8}
+.compass-root .loop-opts, body > .loop-mask .loop-opts{display:flex;flex-direction:column;gap:7px}
+.compass-root .loop-opts button, body > .loop-mask .loop-opts button{border:1px solid rgba(23,26,22,.1);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .16s,transform .16s}
+.compass-root .loop-opts button:hover, body > .loop-mask .loop-opts button:hover{border-color:#2f6bed;color:#2f6bed;transform:translateY(-1px)}
+.compass-root .loop-opts button small, body > .loop-mask .loop-opts button small{display:block;font-weight:600;color:#9aa0a8;font-size:10.5px;margin-top:1px}
+.compass-root .loop-rules, body > .loop-mask .loop-rules{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow-y:auto}
+.compass-root .loop-rrow, body > .loop-mask .loop-rrow{display:flex;align-items:center;gap:8px;border:1px solid rgba(23,26,22,.08);border-radius:13px;padding:8px 10px}
+.compass-root .loop-rt, body > .loop-mask .loop-rt{flex:1;min-width:0}
+.compass-root .loop-rt b, body > .loop-mask .loop-rt b{display:block;font-size:12px;font-weight:800}
+.compass-root .loop-rt small, body > .loop-mask .loop-rt small{display:block;font-size:10px;font-weight:600;color:#9aa0a8;margin-top:1px}
+.compass-root .loop-rg, body > .loop-mask .loop-rg{border:0;border-radius:8px;padding:3px 9px;font:inherit;font-size:10px;font-weight:800;background:rgba(118,118,128,.12);color:#9aa0a8;cursor:pointer}
+.compass-root .loop-rg.on, body > .loop-mask .loop-rg.on{background:rgba(47,143,99,.16);color:#2f8f63}
+.compass-root .loop-rd, body > .loop-mask .loop-rd{border:0;background:transparent;font-size:15px;line-height:1;color:#c4cac2;cursor:pointer}
+.compass-root .loop-rd:hover, body > .loop-mask .loop-rd:hover{color:#d9534f}
+.compass-root .loop-new, body > .loop-mask .loop-new{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.compass-root .loop-new-row, body > .loop-mask .loop-new-row{display:flex;gap:6px;flex-wrap:wrap}
+.compass-root .loop-in, body > .loop-mask .loop-in{flex:1;min-width:0;border:1px solid rgba(23,26,22,.12);border-radius:10px;background:#fff;padding:6px 8px;font:inherit;font-size:11px;font-weight:700;color:#1f2328}
 @keyframes loop-fade{from{opacity:0}to{opacity:1}}
 @keyframes loop-rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .compass-root #today.loop-night-on .loop-stage:not(.loop-s5){opacity:.5;filter:saturate(.85)}
@@ -7978,6 +8043,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root #today.has-loop{position:relative;display:flex;flex-direction:column;gap:0;height:auto;min-height:0;padding-bottom:0;overflow:hidden}
 .compass-root #today.has-loop .today-loop{flex:1 1 auto;min-height:0;height:100%}
 .compass-root .today-loop-col{overscroll-behavior:contain}
+
+/* 今日闭环页：上下去掉外边距，贴顶贴底铺满（仅今日页生效，不影响其他页面） */
+.compass-root #sheet:has(> #today.has-loop:not([hidden])){
+  margin-top:0;
+  margin-bottom:0;
+  min-height:100cqh;
+  max-height:100cqh;
+  display:flex;
+  flex-direction:column;
+}
+.compass-root #today.has-loop{padding-top:0;flex:1;min-height:0}
 
 /* ① 一分钟自问 */
 .compass-root .loop-ask{padding:12px 14px;gap:11px}
@@ -8088,16 +8164,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .today-loop-rail .loop-node.is-todo{background:#fbfbf8;border-color:#d3d8d1}
 
 /* 整列轨道：卡片都在这一条里，居中靠它的 translateY（0.18 秒缓动），不再用滚动条 */
-.compass-root .today-loop-track{display:flex;flex-direction:column;gap:13px;will-change:transform;
+.compass-root .today-loop-track{display:flex;flex-direction:column;gap:18px;will-change:transform;
   transition:transform .18s cubic-bezier(.22,1,.36,1)}
 /* 卡片：全部常驻、同宽同字；当前卡只做「位移缩放」（第 11 轮：不再改外边距 / 内边距 / 字号，
    原来那三样一变就触发重排，文字会跳，并且和滑动叠在一起显得别扭）。 */
-.compass-root .loop-stage{margin:0 8px;opacity:.94;transform-origin:50% 50%;transform:scale(1);
+.compass-root .loop-stage{margin:0;opacity:.94;transform-origin:50% 50%;transform:scale(1);
   transition:transform .18s cubic-bezier(.22,1,.36,1),opacity .18s ease,box-shadow .18s ease,background .18s ease}
 .compass-root .loop-stage.is-now{opacity:1;transform:scale(1.028);box-shadow:0 16px 40px rgba(30,45,70,.16);z-index:2}
-.compass-root .loop-stage.is-done{background:rgba(47,107,237,.055);box-shadow:0 1px 2px rgba(20,30,25,.04)}
-.compass-root .loop-stage.is-done.is-now{background:rgba(47,107,237,.075)}
-.compass-root .loop-stage.is-miss{background:rgba(240,67,58,.06);box-shadow:0 1px 2px rgba(20,30,25,.04)}
+.compass-root .loop-stage.is-done{background:#fff;box-shadow:0 1px 2px rgba(20,30,25,.04)}
+.compass-root .loop-stage.is-done.is-now{background:#fff}
+.compass-root .loop-stage.is-miss{background:#fff;box-shadow:0 1px 2px rgba(20,30,25,.04)}
 .compass-root .loop-stage .loop-caret{display:none}
 /* 竖轨上的节点是绝对定位，动画必须带上 translate，不然打勾那一下会偏出去 */
 @keyframes loop-pop-rail{0%{transform:translate(-50%,-50%) scale(.62)}60%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-50%) scale(1)}}
@@ -8140,6 +8216,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   border-radius: 0;
   border-width: 0 0 1px 0;
   box-shadow: 0 1px 0 rgba(16, 24, 40, .06), 0 6px 18px rgba(16, 24, 40, .07);
+  /* 浮层导航：默认向上收起，仅留底部 12px 感应边；悬停该边滑出，不占正文空间 */
+  z-index: 40;
+  background: var(--paper);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform: translateY(-50px);
+  opacity: 0;
+  transition: transform 260ms cubic-bezier(.18,.6,.3,1), opacity 200ms ease;
+}
+.compass-root.is-rail-horizontal .rail:hover,
+.compass-root.is-rail-horizontal.rail-peek .rail {
+  transform: translateY(0);
+  opacity: 1;
 }
 .compass-root.is-rail-horizontal .rail-top {
   flex-direction: row;
@@ -8177,14 +8266,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 .compass-root.is-rail-horizontal .rail .module.settings { margin: 0 0 0 auto; }
 .compass-root.is-rail-horizontal .rail .module[aria-current="page"] { box-shadow: 0 4px 12px rgba(47, 107, 237, .22); }
-/* 顶部一条占掉 58px：正文从这里开始，左右不留边（原来给左侧竖栏让的 100px 取消） */
+/* 导航为浮层，不再给正文留顶栏高度：正文从页面最上方开始，左右不留边 */
 .compass-root.is-rail-horizontal .sheet {
   margin: 0;
-  padding: 78px 24px 18px;
+  padding: 18px 24px 18px;
   min-height: 100cqh;
 }
 .compass-root.is-rail-horizontal .page-head { display: none; }
 .compass-root.is-rail-horizontal .feedback { left: 24px; right: 24px; }
+
+/* ===== 移动端思索页：5 个入口按钮 + 标签筛选收进右下角横排浮条 ===== */
+.compass-root.is-rail-horizontal .thought-dock {
+  position: fixed; right: 18px; bottom: 18px; left: auto; top: auto;
+  flex-direction: row; align-items: center; gap: 8px; z-index: 26;
+}
+.compass-root.is-rail-horizontal #idea-filters {
+  position: fixed; right: 18px; bottom: 74px; left: auto;
+  flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 0;
+}
+.compass-root.is-rail-horizontal #idea-filters .idea-tag-scroll {
+  flex-direction: row; overflow-x: auto; max-height: none; width: auto; gap: 8px;
+}
+.compass-root.is-rail-horizontal #idea-filters .idea-tag-scroll .idea-filter { width: auto; }
 
 /* 竖屏提示：整屏一张卡，点「仍然竖屏进入」关掉 */
 .compass-root .tl-rotate-hint {

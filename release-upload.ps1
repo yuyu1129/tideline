@@ -12,24 +12,25 @@ $auth = @{ Authorization = "Bearer $token"; 'User-Agent' = 'ps' }
 # 已存在则不重复建
 $existing = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=20" -Headers $auth
 $rel = $existing | Where-Object { $_.tag_name -eq $tag } | Select-Object -First 1
-if (-not $rel) {
-  $body = @{
-    tag_name = $tag
-    name     = $tag
-    draft    = $false
-    body     = @"
-## 1.6.0 iPad 适配
+$bodyText = @"
+## 1.6.0 iPad 适配与数据打通
 
-- 0–10 评分改为连续分段进度条（点亮到所选分值，点段即打分）
-- 新建表单 / ＋菜单 / 任务详情抽屉提到整页顶层，居中弹出 + 半透明遮罩，点遮罩关闭，不再被左栏裁切
-- 左右栏边界可拖拽调宽，松手后记忆宽度，下次沿用
-- 今日闭环页高度链铺满，右栏列拿满整屏高度、内部滚动
+- 知识树画布支持滚轮/触控板双指与双指捏合整体缩放（50%–200%）
+- 知识树任务纳入统一任务系统：新建任务写入笔记、完成勾选双向回写，其余页面同步可见
+- 各弹窗/抽屉提到整页顶层居中弹出，半透明遮罩，点击遮罩外部关闭
+- 昨日复盘三句与习惯小结并入今日页「昨日复盘」区
+- 修复任务新建后同步慢/不出现、完成态回写不及时（索引重建后刷新视图）
+- 修复知识树部分按钮点击无响应（内联脚本重复声明导致监听未绑定）
+- 今日页/右栏卡片铺满与间距微调
 "@
-  } | ConvertTo-Json
+if (-not $rel) {
+  $body = @{ tag_name = $tag; name = $tag; draft = $false; body = $bodyText } | ConvertTo-Json
   $rel = Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$repo/releases" -Headers $auth -ContentType 'application/json' -Body $body
   Write-Output "已建 release id=$($rel.id)"
 } else {
-  Write-Output "release 已存在 id=$($rel.id)"
+  $body = @{ body = $bodyText } | ConvertTo-Json
+  Invoke-RestMethod -Method Patch -Uri "https://api.github.com/repos/$repo/releases/$($rel.id)" -Headers $auth -ContentType 'application/json' -Body $body | Out-Null
+  Write-Output "release 已存在 id=$($rel.id)，说明已更新"
 }
 
 # 上传三件套（已存在同名资产则先删）

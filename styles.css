@@ -6722,20 +6722,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   cursor: pointer;
 }
 .compass-root .vq-log-btn[aria-expanded="true"] { background: var(--apple-blue); color: #fff; border-color: transparent; }
-.compass-root .vq-scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+/* 连续分段进度条：10 段连成一条轨道，点亮到选中值，点某格即选到该值 */
+.compass-root .vq-scale { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(118, 118, 128, .08); }
 .compass-root .vq-dot {
-  height: 26px;
-  border: 1px solid var(--apple-border);
-  border-radius: 8px;
-  background: var(--apple-card-solid);
+  flex: 1 1 0; min-width: 0; height: 18px; padding: 0;
+  border: 0; border-radius: 6px;
+  background: transparent;
   color: var(--apple-muted);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 650;
   cursor: pointer;
-  transition: transform .12s ease, background .16s ease, color .16s ease;
+  transition: background .12s ease, color .12s ease;
 }
-.compass-root .vq-dot:hover { transform: translateY(-1px); border-color: rgba(0, 113, 227, .3); color: var(--apple-blue); }
-.compass-root .vq-dot.is-on { background: var(--apple-blue); border-color: transparent; color: #fff; }
+.compass-root .vq-dot:hover { background: rgba(0, 113, 227, .12); color: var(--apple-blue); }
+.compass-root .vq-dot.is-on { background: var(--apple-blue); color: #fff; }
 .compass-root .vq-log { display: none; gap: 8px; align-items: center; }
 .compass-root .vq-log.is-open { display: flex; }
 .compass-root .vq-log input {
@@ -7151,8 +7151,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .vq-pop .vq-list { gap: 0; }
 .compass-root .vq-pop .vq-row { min-height: 30px; padding: 4px 0; border-bottom: 1px solid rgba(120, 120, 128, .1); }
 .compass-root .vq-pop .vq-q { font-size: 11px; }
-.compass-root .vq-pop .vq-dot { height: 22px; font-size: 11px; }
-.compass-root .vq-pop .vq-scale { gap: 3px; }
+.compass-root .vq-pop .vq-dot { height: 16px; font-size: 10px; }
+.compass-root .vq-pop .vq-scale { gap: 2px; }
 .compass-root .vq-pop .vitality-mood-hint { display: none; }
 .compass-root .vq-pop .vq-head { gap: 8px; }
 .compass-root .vq-pop .vitality-fold { display: none; }
@@ -7211,21 +7211,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .vq-pop .vq-no { width: 22px; height: 18px; border-radius: 7px; font-size: 10px; }
 .compass-root .vq-pop .vq-tail .vitality-value { font-size: 20px; }
 .compass-root .vq-pop .vq-log-btn { padding: 3px 9px; font-size: 11px; }
-.compass-root .vq-pop .vq-scale { gap: 4px; }
+.compass-root .vq-pop .vq-scale { gap: 2px; padding: 3px; border-radius: 10px; background: rgba(118, 118, 128, .08); }
 .compass-root .vq-pop .vq-dot {
-  height: 30px;
-  border: 0;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, .92);
-  box-shadow: 0 1px 2px rgba(20, 20, 26, .05);
+  flex: 1 1 0; min-width: 0; height: 18px; padding: 0;
+  border: 0; border-radius: 6px;
+  background: transparent;
   color: var(--apple-secondary);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
 }
 .compass-root .vq-pop .vq-dot.is-on {
   background: linear-gradient(180deg, #F97316, #EA580C);
   color: #fff;
-  box-shadow: 0 4px 10px rgba(234, 88, 12, .32);
 }
 .compass-root .vq-pop .vq-sleep input { width: 66px; height: 30px; border-radius: 10px; background: #fff; text-align: center; }
 .compass-root .vq-pop .vitality-mood { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
@@ -7282,6 +7279,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* ── 图14 环形日历弹层（720×864 画布整体缩放，1:1 复刻网页版） ── */
 .compass-root .ring-layer{position:fixed;left:0;top:0;width:var(--ring-half,50%);z-index:6;display:block;background:transparent;margin:0}
 .compass-root .ring-layer[hidden]{display:none}
+/* 弹窗遮罩层：新建表单 / ＋菜单 / 任务详情抽屉提到整页顶层，居中弹出，点遮罩关闭。
+   不再受左栏 stage 的 overflow:hidden 裁切。 */
+.compass-root .ring-modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(18,22,30,.34);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.compass-root .ring-modal.is-open{display:flex}
+.compass-root .ring-modal[hidden]{display:none}
+.compass-root .ring-modal-box{display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:100%;max-width:min(560px,92vw);max-height:86vh;overflow:auto;scrollbar-width:thin}
+.compass-root .ring-modal-box > .ring-form,
+.compass-root .ring-modal-box > .ring-task-panel,
+.compass-root .ring-modal-box > .ring-add-menu{position:static;right:auto;top:auto;left:auto;bottom:auto;margin:0}
+.compass-root .ring-modal-box > .ring-form{width:min(320px,88vw);max-height:86vh;overflow:auto}
+.compass-root .ring-modal-box > .ring-task-panel{width:min(340px,90vw);max-height:86vh}
+.compass-root .ring-modal-box > .ring-add-menu{width:min(280px,88vw)}
+/* 左右栏拖拽手柄：贴左栏右缘的一条竖条，拖它实时调宽，松手记忆 */
+.compass-root .ring-resizer{position:absolute;right:-3px;top:0;bottom:0;width:8px;z-index:15;
+  display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:pan-y}
+.compass-root .ring-resizer::before{content:'';width:3px;height:42%;border-radius:3px;background:rgba(60,72,90,.18);transition:background .15s}
+.compass-root .ring-resizer:hover::before,.compass-root .ring-resizer.is-dragging::before{background:rgba(47,107,237,.55)}
 @keyframes ringFade{from{opacity:0}to{opacity:1}}
 /* 嵌进今日页左半区：外框铺满左半区，里面 .ring-canvas 固定 720×864 整体缩放 */
 .compass-root .ring-stage{position:absolute;inset:0;overflow:hidden;border-radius:16px;
@@ -7852,10 +7869,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .loop-vital-row{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#5c6360}
 .compass-root .loop-vital-row > span{width:30px;flex:none;color:#9aa0a8;font-size:11px}
 .compass-root .loop-vital-row > em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:#2f6bed;min-width:14px;text-align:right}
-.compass-root .loop-dots{display:flex;gap:8px}
-.compass-root .loop-dot{width:17px;height:17px;border-radius:50%;border:1.6px solid #d3d8d1;background:#fff;cursor:pointer;padding:0;transition:transform .15s,background .2s,border-color .2s}
-.compass-root .loop-dot:hover{transform:scale(1.15);border-color:#2f6bed}
-.compass-root .loop-dot.on{background:#2f6bed;border-color:#2f6bed;box-shadow:0 0 0 3px rgba(47,107,237,.12)}
+.compass-root .loop-dots{flex:1 1 0;min-width:0;display:flex;gap:2px;align-items:center;padding:3px;border-radius:10px;background:rgba(118,118,128,.14)}
+.compass-root .loop-dot{flex:1 1 0;min-width:0;height:18px;padding:0;border:0;border-radius:6px;background:rgba(255,255,255,.72);cursor:pointer;transition:background .15s}
+.compass-root .loop-dot:hover{background:rgba(47,107,237,.18)}
+.compass-root .loop-dot.on{background:#2f6bed;box-shadow:none}
 .compass-root .loop-sys-row{display:flex;align-items:baseline;gap:8px;font-size:12px;font-weight:700;color:#5c6360}
 .compass-root .loop-sys-row b{margin-left:auto;font-size:13px;font-weight:800;color:#1f2328}
 .compass-root .loop-sys-advice{margin:0;font-size:11.5px;line-height:1.55;color:#6a7065}
@@ -8100,6 +8117,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 /* 缩放下画布与 #sheet 都按桌面尺寸排版，滚动交给 #sheet 自己 */
 .compass-root.is-scaled #sheet { overflow: auto; -webkit-overflow-scrolling: touch; }
+/* 移动端今日闭环：高度链从上到下铺满，右栏列拿满整屏高度、内部滚动（不拉高卡片内容） */
+.compass-root.is-scaled #sheet { height: 100%; min-height: 0; }
+.compass-root.is-scaled #today.has-loop { height: 100%; min-height: 0; }
+.compass-root.is-scaled #today.has-loop .today-loop { height: 100%; min-height: 0; }
 
 /* —— 侧栏改顶部横排标签栏：可点区域 44px 高，图标与文字都出来 ——
    （这里一条 !important 都不用：原来那些带 !important 的桌面竖栏条目已经用

@@ -7869,7 +7869,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* ================= 今日闭环 v2：按定稿网页重画（覆盖旧的搬板块写法） ================= */
 .compass-root #today.has-loop{display:flex;flex-direction:column;gap:0;height:auto;min-height:0;padding-bottom:0;overflow:hidden}
 .compass-root .today-loop{display:flex;align-items:stretch;width:100%;height:100%;min-height:0;gap:0}
-.compass-root .today-loop-col{flex:1;min-width:0;overflow:hidden;position:relative;padding:6px 0;display:block}
+.compass-root .today-loop-col{flex:1;min-width:0;overflow:hidden;position:relative;padding:6px 0;display:block;touch-action:none}
 .compass-root .today-loop-col::-webkit-scrollbar{width:6px}
 .compass-root .today-loop-col::-webkit-scrollbar-thumb{background:rgba(23,26,22,.15);border-radius:3px}
 

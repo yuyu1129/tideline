@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $repo = 'yuyu1129/tideline'
-$tag  = '1.6.0'
+$tag  = '1.6.1'
 $repoDir = 'C:\Users\张海川\Documents\deepseek-harness\default-workspace\tideline-release'
 
 # 取 git 凭据（token 不回显）
@@ -13,15 +13,12 @@ $auth = @{ Authorization = "Bearer $token"; 'User-Agent' = 'ps' }
 $existing = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=20" -Headers $auth
 $rel = $existing | Where-Object { $_.tag_name -eq $tag } | Select-Object -First 1
 $bodyText = @"
-## 1.6.0 iPad 适配与数据打通
+## 1.6.1 知识树归属与画布平移、圆环彩点、闭环触屏拖拽
 
-- 知识树画布支持滚轮/触控板双指与双指捏合整体缩放（50%–200%）
-- 知识树任务纳入统一任务系统：新建任务写入笔记、完成勾选双向回写，其余页面同步可见
-- 各弹窗/抽屉提到整页顶层居中弹出，半透明遮罩，点击遮罩外部关闭
-- 昨日复盘三句与习惯小结并入今日页「昨日复盘」区
-- 修复任务新建后同步慢/不出现、完成态回写不及时（索引重建后刷新视图）
-- 修复知识树部分按钮点击无响应（内联脚本重复声明导致监听未绑定）
-- 今日页/右栏卡片铺满与间距微调
+- 知识树：子节点新建任务默认归入所在树对应的项目；根节点还没有项目时自动新建项目笔记，任务与项目双向纳入统一系统
+- 知识树画布补平移手势：触屏单指 / 鼠标 / 触控板在空白处拖拽即可平移，方向键也可平移；节点拖动与平移互不干扰
+- 今日圆环外缘新增想法（蓝点）、情绪（绿 / 红点）分类彩点，沿弧标记当天记录
+- 修复今日闭环卡片列在 iPad 上单指拖不动：补齐触屏 / 指针拖拽手势，按钮、输入框、标题条等可交互控件仍正常响应
 "@
 if (-not $rel) {
   $body = @{ tag_name = $tag; name = $tag; draft = $false; body = $bodyText } | ConvertTo-Json

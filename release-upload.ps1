@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $repo = 'yuyu1129/tideline'
-$tag  = '1.6.1'
+$tag  = '1.6.2'
 $repoDir = 'C:\Users\张海川\Documents\deepseek-harness\default-workspace\tideline-release'
 
 # 取 git 凭据（token 不回显）
@@ -13,12 +13,13 @@ $auth = @{ Authorization = "Bearer $token"; 'User-Agent' = 'ps' }
 $existing = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases?per_page=20" -Headers $auth
 $rel = $existing | Where-Object { $_.tag_name -eq $tag } | Select-Object -First 1
 $bodyText = @"
-## 1.6.1 知识树归属与画布平移、圆环彩点、闭环触屏拖拽
+## 1.6.2 知识树测试任务接入统一任务系统，页面间即时双向同步
 
-- 知识树：子节点新建任务默认归入所在树对应的项目；根节点还没有项目时自动新建项目笔记，任务与项目双向纳入统一系统
-- 知识树画布补平移手势：触屏单指 / 鼠标 / 触控板在空白处拖拽即可平移，方向键也可平移；节点拖动与平移互不干扰
-- 今日圆环外缘新增想法（蓝点）、情绪（绿 / 红点）分类彩点，沿弧标记当天记录
-- 修复今日闭环卡片列在 iPad 上单指拖不动：补齐触屏 / 指针拖拽手势，按钮、输入框、标题条等可交互控件仍正常响应
+- 知识树的测试任务（专项测试每 2 天、真题整卷每周）真正接入潮线任务系统：在「任务/」下生成统一任务笔记，今日页、任务页、项目库都能看到并勾选
+- 今日页 / 任务页勾完成 → 知识树页立刻同步，并自动弹出「记录一次测试」反馈单，就地填题量、错题归属节点
+- 知识树页勾完成 → 任务笔记 status 写回，今日页、任务页当场更新
+- 循环任务改为复用同一条任务笔记（只挪 scheduled 日期），不再每轮新增一条，任务清单里也不重复出现
+- 正在填表单 / 正在输入 / 窗口不在前台时不刷新页面，避免输入被打断
 "@
 if (-not $rel) {
   $body = @{ tag_name = $tag; name = $tag; draft = $false; body = $bodyText } | ConvertTo-Json

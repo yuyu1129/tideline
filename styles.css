@@ -2888,6 +2888,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root #tasks .task-chip svg{width:14px;height:14px}
 .compass-root #tasks .task-chip-tag button{margin-left:2px;color:var(--muted)}
 .compass-root #tasks button.task-chip:is(:hover,:focus-visible){border-color:var(--tick);color:var(--ink);outline:none}
+/* 目标 / 执行方法（1.6.3）：两行浅色输入，方法行带「推荐」；候选列表贴着方法行往下弹 */
+.compass-root #tasks .task-gm{margin:10px 0 0;display:grid;gap:6px}
+.compass-root #tasks .task-gm-row{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.compass-root #tasks .task-gm-key{flex:none;width:2.2em;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.compass-root #tasks .task-gm-input{flex:1;min-width:0;height:30px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.compass-root #tasks .task-gm-input:is(:hover,:focus){border-color:var(--tick);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.compass-root #tasks .task-gm-reco{flex:none;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:var(--secondary);font-size:12px}
+.compass-root #tasks .task-gm-reco:is(:hover,:focus-visible){border-color:var(--tick);color:var(--ink);outline:none}
+.compass-root #tasks .task-gm-pop{position:relative;flex:1 0 100%;display:grid;gap:6px;margin:2px 0 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper,#fff);box-shadow:0 6px 18px rgb(0 0 0 / .08)}
+.compass-root #tasks .task-gm-cand{display:grid;gap:2px;padding:7px 9px;border-radius:8px;border:1px solid transparent;text-align:left;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.compass-root #tasks .task-gm-cand:is(:hover,:focus-visible){border-color:var(--tick);background:color-mix(in srgb,var(--ink) 6%,transparent);outline:none}
+.compass-root #tasks .task-gm-cand-why{color:var(--muted);font-size:11px}
+.compass-root #tasks .task-gm-cand-text{color:var(--ink);font-size:12.5px;line-height:1.5}
+.compass-root #tasks .task-gm-log{margin:4px 0 0;color:var(--secondary);font-size:12px}
+.compass-root #tasks .task-gm-log summary{cursor:pointer;color:var(--muted)}
+.compass-root #tasks .task-gm-log ul{margin:6px 0 0;padding-left:1em;display:grid;gap:3px}
+.compass-root #tasks .task-gm-log li{line-height:1.5;overflow-wrap:anywhere}
 /* 正文：Obsidian 编辑器或文本框 */
 .compass-root #tasks .task-md-host{margin-top:12px;min-height:140px}
 .compass-root #tasks .task-md-editor{font-size:14px;line-height:1.65}
@@ -3440,6 +3457,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .done-feel:hover{background:var(--tl-goal-wash)}
 .compass-root .done-feel[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--ink)}
 .compass-root .done-pop-blocker{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;color:var(--ink)}
+/* 1.6.3：完成反馈里的「这次的方法 / 实际做法 / 下次怎么改」 */
+.compass-root .done-pop-method{display:grid;gap:6px;padding-top:2px}
+.compass-root .done-pop-label{font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.compass-root .done-pop-method-now{margin:0;padding:6px 8px;border-radius:8px;background:var(--tl-goal-wash,rgba(0,0,0,.04));font-size:12px;line-height:1.5;color:var(--secondary);overflow-wrap:anywhere}
 .compass-root .detail-blocker{color:var(--secondary)}
 
 /* 今日页：精气神卡与分配卡加入后内容变高，一屏放不下时整页纵向滚动（旧版按 100cqh 硬算高度会把下方挤没） */
@@ -7462,8 +7483,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-more-menu button:hover{background:rgba(52,120,246,.09);color:#2a68db}
 .compass-root .ring-add-wrap{position:absolute;left:197px;top:435px;z-index:12;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%)}
 .compass-root .ring-stage.is-log .ring-add-wrap{opacity:.45}
-.compass-root .ring-hint{transition:opacity .5s ease,transform .5s ease}
-.compass-root .ring-hint.is-faded{opacity:0}
+.compass-root .ring-hint{transition:opacity .5s ease,transform .5s ease}.compass-root .ring-hint.is-faded{opacity:0}
 .compass-root .ring-hint:hover{opacity:1}
 
 /* ── 「轴」竖向时间轴（对齐网页版：整点网格 + 色条时间块 + 红现在线） ── */
@@ -7622,7 +7642,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-slot .ring-card[data-lv="1"]{background:#e6efe9}
 .compass-root .ring-slot .ring-card[data-lv="2"]{background:#f3ead9}
 .compass-root .ring-slot .ring-card[data-lv="3"]{background:#f6e2e0}
-.compass-root .ring-slot.active .ring-card{background:transparent}
+/* 当前卡也按轻重上色：同色更深一档，比两侧小卡更实，一眼认出「这是现在」 */
+.compass-root .ring-slot.active .ring-card[data-lv="1"]{background:#d9ebdc}
+.compass-root .ring-slot.active .ring-card[data-lv="2"]{background:#f0e0be}
+.compass-root .ring-slot.active .ring-card[data-lv="3"]{background:#f4d2cd}
+.compass-root .ring-slot-more{pointer-events:none;padding:0 0 0 30px;color:#9aa094;font-size:11.5px;font-weight:750;white-space:nowrap;opacity:.9}
+.compass-root .ring-slot-more::before{content:'⋯';margin-right:6px;font-weight:800}
+/* 非当前任务的三种显示：2 = 时间胶囊+单行（无底色）；3 = 极简注记（无底色、无勾选圈） */
+.compass-root .ring-notes[data-mini="2"] .ring-slot:not(.active) .ring-card{background:transparent;border:0;box-shadow:none;padding:3px 0 3px 22px;gap:1px}
+.compass-root .ring-notes[data-mini="2"] .ring-slot:not(.active) .ring-card-time{display:inline-flex;background:rgba(47,111,237,.1);color:#1f5cc8;border-radius:999px;padding:1px 6px;font-size:9.5px;font-weight:850;margin-bottom:3px}
+.compass-root .ring-notes[data-mini="2"] .ring-slot:not(.active) .ring-card-text{max-width:196px;color:#4a5046}
+.compass-root .ring-notes[data-mini="3"] .ring-slot:not(.active) .ring-card{background:transparent;border:0;box-shadow:none;padding:2px 0}
+.compass-root .ring-notes[data-mini="3"] .ring-slot:not(.active) .ring-card-check,
+.compass-root .ring-notes[data-mini="3"] .ring-slot:not(.active) .ring-card-proj{display:none}
+.compass-root .ring-notes[data-mini="3"] .ring-slot:not(.active) .ring-card-text{max-width:186px;color:#8a9086;font-weight:700}
 .compass-root .ring-add{width:46px;height:46px;padding:0;border:1px solid var(--apple-border);border-radius:50%;background:#fff;color:#20242a;font-size:22px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 26px rgba(23,26,22,.14);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);transition:transform .16s ease,background .16s ease}
 .compass-root .ring-add:hover{background:#fff;transform:scale(1.04)}
@@ -7665,6 +7698,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .compass-root .ring-close{position:absolute;left:10px;top:10px;z-index:12;width:30px;height:30px;border:1px solid rgba(255,255,255,.72);border-radius:15px;
   background:rgba(255,255,255,.7);color:#687064;font-size:16px;line-height:1;cursor:pointer;backdrop-filter:blur(14px)}
 .compass-root .ring-close:hover{background:#fff}
+/* ===== 当日「没排时间」的任务：环上没有时间锚点，单独一块 ===== */
+.compass-root .ring-untimed{position:absolute;z-index:4;left:244px;right:16px;bottom:56px;font-size:13px;font-weight:700;color:#5c6357}
+.compass-root .ring-untimed[data-mode="3"]{left:auto;right:18px;bottom:60px;width:232px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.compass-root .ring-untimed .mono{font-variant-numeric:tabular-nums}
+.compass-root .ru-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 0}
+.compass-root .ru-tag{flex:none;padding:3px 9px;border-radius:999px;background:rgba(120,128,116,.13);color:#6f776c;font-size:11.5px;font-weight:850;letter-spacing:.02em}
+.compass-root .ru-pill{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 12px 5px 10px;border:0;border-radius:999px;
+  background:#f3f5f0;color:#3c433a;font-size:13px;font-weight:750;cursor:pointer;box-shadow:0 1px 3px rgba(60,70,50,.08);white-space:nowrap}
+.compass-root .ru-pill:hover{filter:brightness(1.03)}
+.compass-root .ru-pill.is-done{color:#9aa094;text-decoration:line-through;background:#eff1ec}
+.compass-root .ru-dot{width:7px;height:7px;border-radius:4px;background:#b9c0b2;flex:none}
+/* 轻重三档底色：重 暖红 / 中 奶油 / 轻 浅绿（和环上任务卡同一套色） */
+.compass-root .ru-pill[data-lv="3"]{background:#f8e3e0;color:#8c3a34}
+.compass-root .ru-pill[data-lv="2"]{background:#f5ebd8;color:#7d6234}
+.compass-root .ru-pill[data-lv="1"]{background:#e7f0e6;color:#4b6549}
+.compass-root .ru-pill[data-lv="3"] .ru-dot{background:#e0635c}
+.compass-root .ru-pill[data-lv="2"] .ru-dot{background:#d5a63f}
+.compass-root .ru-pill[data-lv="1"] .ru-dot{background:#8fae92}
+.compass-root .ru-fold{display:flex;align-items:center;gap:9px;width:100%;padding:6px 10px;border:1px solid rgba(120,128,116,.14);border-radius:14px;
+  background:rgba(255,255,255,.74);color:#4f564b;font-size:13px;font-weight:750;cursor:pointer;text-align:left}
+.compass-root .ru-fold:hover{background:#fff}
+.compass-root .ru-preview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8b9185;font-weight:700;font-size:12.5px}
+.compass-root .ru-chev{color:#a6aba1;font-style:normal;font-size:14px;transition:transform .18s ease}
+.compass-root .ru-fold.is-open .ru-chev{transform:rotate(180deg)}
+.compass-root .ru-caps{display:flex;flex-wrap:wrap;gap:6px;padding-top:7px}
+.compass-root .ru-col-head{padding:0 0 3px 2px;color:#8b9185;font-size:11.5px;font-weight:850}
+.compass-root .ru-line{display:flex;align-items:center;gap:7px;max-width:100%;padding:4px 10px;margin-bottom:1px;border:0;border-radius:10px;
+  background:#f3f5f0;color:#4a5147;font-size:13px;font-weight:750;cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compass-root .ru-line:hover{filter:brightness(1.03)}
+.compass-root .ru-line.is-done{color:#9aa094;text-decoration:line-through;background:#eff1ec}
+.compass-root .ru-line[data-lv="3"]{background:#f8e3e0;color:#8c3a34}
+.compass-root .ru-line[data-lv="2"]{background:#f5ebd8;color:#7d6234}
+.compass-root .ru-line[data-lv="1"]{background:#e7f0e6;color:#4b6549}
+.compass-root .ru-line[data-lv="3"] .ru-dot{background:#e0635c}
+.compass-root .ru-line[data-lv="2"] .ru-dot{background:#d5a63f}
+.compass-root .ru-line[data-lv="1"] .ru-dot{background:#8fae92}
+.compass-root .ru-rest{color:#a6aba1;font-size:11px;font-weight:750;padding:2px 0 0 2px}
 @keyframes ringNoteIn{from{transform:translateX(-22px) scale(.92)}68%{transform:translateX(2px) scale(1.018)}to{transform:translateX(0) scale(1)}}
 
 /* ===== 任务详情浮层（iOS 风）：标题可编辑 + 分组卡 + 分段控件 + 大圆角按钮 ===== */
